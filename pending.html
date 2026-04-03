@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>العمليات المعلقة | Pinky Promise CEO</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-header"><div class="logo">Pinky Promise</div><p>Enterprise System</p></div>
+            <ul class="nav-menu">
+                <li class="nav-item" onclick="window.location.href='dashboard.html'"><i class="fas fa-satellite-dish"></i><span>المركز الرئيسي</span></li>
+                <li class="nav-item" onclick="window.location.href='products.html'"><i class="fas fa-cubes"></i><span>المخازن والمنتجات</span></li>
+                <li class="nav-item" onclick="window.location.href='orders.html'"><i class="fas fa-terminal"></i><span>منصة المبيعات</span></li>
+                <li class="nav-item" onclick="window.location.href='customers.html'"><i class="fas fa-users"></i><span>شبكة العملاء (CRM)</span></li>
+                <li class="nav-item" onclick="window.location.href='invoices.html'"><i class="fas fa-file-invoice-dollar"></i><span>الحسابات والفواتير</span></li>
+                <li class="nav-item" onclick="window.location.href='employees.html'"><i class="fas fa-user-shield"></i><span>إدارة الفريق (HR)</span></li>
+                <li class="nav-item active" onclick="window.location.href='pending.html'"><i class="fas fa-truck-loading"></i><span>العمليات المعلقة</span></li>
+                <li class="nav-item" onclick="window.location.href='expenses.html'"><i class="fas fa-file-invoice-dollar"></i><span>المصروفات والمشتريات</span></li>
+                    <li class="nav-item" onclick="switchTab('storefront', this)"><li class="nav-item" onclick="window.location.href='storefront.html'"><i class="fas fa-paint-roller"></i><span>واجهة المتجر (CMS)</span></li>
+            </ul>
+        </aside>
+
+        <div class="main-content">
+            <header class="topbar">
+                <div class="live-indicator"><div class="live-dot" style="background-color: #f39c12;"></div> العمليات تعمل</div>
+                <div class="user-profile" onclick="logout()">
+                    <div class="user-info"><span class="user-name">CEO</span><span class="user-role">Global Admin</span></div>
+                    <img src="https://ui-avatars.com/api/?name=CEO&background=D4AF37&color=000&bold=true">
+                </div>
+            </header>
+
+            <section class="content-section">
+                <div class="header-flex">
+                    <div>
+                        <h1 class="page-title">إدارة العمليات المعلقة (Order Pipeline)</h1>
+                        <p class="page-subtitle">متابعة الشحن، التسليم، والمرتجعات للطلبات النشطة فقط</p>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 20px; display: flex; justify-content: flex-start;">
+                    <div style="display: flex; align-items: center; background: rgba(0,0,0,0.3); border-radius: 8px; padding: 5px 15px; width: 50%; border: 1px solid rgba(255,255,255,0.1);">
+                        <i class="fas fa-search" style="color: var(--text-muted); margin-left: 10px;"></i>
+                        <input type="text" id="search-pending" placeholder="ابحث باسم العميل، رقم التليفون، أو كود العملية..." style="background: transparent; border: none; color: white; padding: 10px; width: 100%; outline: none;">
+                    </div>
+                </div>
+
+                <div class="glass-panel">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>كود العملية</th>
+                                <th>بيانات العميل (للتواصل والشحن)</th>
+                                <th>القيمة</th>
+                                <th>الحالة الحالية</th>
+                                <th>إدارة العملية (الإجراءات)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pending-table-body">
+                            </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+    <script src="pending.js"></script>
+</body>
+</html>

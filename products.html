@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>المخازن الذكية | Pinky Promise CEO</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-header"><div class="logo">Pinky Promise</div><p>Enterprise System</p></div>
+            <ul class="nav-menu">
+                <li class="nav-item" onclick="window.location.href='dashboard.html'"><i class="fas fa-satellite-dish"></i><span>المركز الرئيسي</span></li>
+                <li class="nav-item active" onclick="window.location.href='products.html'"><i class="fas fa-cubes"></i><span>المخازن والمنتجات</span></li>
+                <li class="nav-item" onclick="window.location.href='expenses.html'"><i class="fas fa-file-invoice-dollar"></i><span>المصروفات والمشتريات</span></li>
+                <li class="nav-item" onclick="window.location.href='orders.html'"><i class="fas fa-terminal"></i><span>منصة المبيعات</span></li>
+                <li class="nav-item" onclick="window.location.href='pending.html'"><i class="fas fa-truck-loading"></i><span>العمليات المعلقة</span></li>
+                <li class="nav-item" onclick="window.location.href='customers.html'"><i class="fas fa-users"></i><span>شبكة العملاء (CRM)</span></li>
+                <li class="nav-item" onclick="window.location.href='invoices.html'"><i class="fas fa-file-pdf"></i><span>الحسابات والفواتير</span></li>
+                <li class="nav-item" onclick="window.location.href='employees.html'"><i class="fas fa-user-shield"></i><span>إدارة الفريق (HR)</span></li>
+                <li class="nav-item" onclick="window.location.href='storefront.html'"><i class="fas fa-paint-roller"></i><span>واجهة المتجر (CMS)</span></li>
+            </ul>
+        </aside>
+
+        <div class="main-content">
+            <header class="topbar">
+                <div class="live-indicator"><div class="live-dot"></div> مخازن متصلة</div>
+                <div class="user-profile" onclick="logout()">
+                    <div class="user-info"><span class="user-name">CEO</span><span class="user-role">Global Admin</span></div>
+                    <img src="https://ui-avatars.com/api/?name=CEO&background=D4AF37&color=000&bold=true">
+                </div>
+            </header>
+
+            <section class="content-section">
+                <div class="header-flex">
+                    <div>
+                        <h1 class="page-title">إدارة المخازن الذكية (Smart Inventory)</h1>
+                        <p class="page-subtitle">متابعة الأرصدة، حساب هوامش الربح، وتنبيهات النواقص</p>
+                    </div>
+                    <button class="btn-glow" onclick="openAddModal()"><i class="fas fa-plus"></i> إدخال شحنة/منتج جديد</button>
+                </div>
+
+                <div style="margin-bottom: 20px; display: flex; justify-content: flex-start;">
+                    <div style="display: flex; align-items: center; background: rgba(0,0,0,0.3); border-radius: 8px; padding: 5px 15px; width: 50%; border: 1px solid rgba(255,255,255,0.1);">
+                        <i class="fas fa-search" style="color: var(--text-muted); margin-left: 10px;"></i>
+                        <input type="text" id="search-inventory" placeholder="ابحث باسم المنتج، البراند، أو القسم..." style="background: transparent; border: none; color: white; padding: 10px; width: 100%; outline: none;">
+                    </div>
+                </div>
+
+                <div class="glass-panel">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>المنتج</th>
+                                <th>الاسم / البراند / القسم</th>
+                                <th>سعر البيع</th>
+                                <th>التكلفة</th>
+                                <th>الربح الصافي</th>
+                                <th>المخزون (الكمية)</th>
+                                <th>إدارة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="products-table-body">
+                            </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div id="addProductModal" class="modal" onclick="if(event.target === this) closeModal()">
+    <div class="modal-content" style="width: 800px; max-height: 90vh; overflow-y: auto; padding-bottom: 30px;">
+        <span class="close-btn" onclick="closeModal()"><i class="fas fa-times"></i></span>
+        <h2 style="margin-bottom: 25px; color: var(--primary-glow);"><i class="fas fa-box-open"></i> تسجيل بيانات منتج جديد</h2>
+        
+        <form id="add-product-form">
+            
+            <div style="display: flex; gap: 15px; margin-bottom: 15px;">
+                <div class="input-group" style="flex: 2;">
+                    <label>اسم المنتج</label>
+                    <input type="text" id="p-name" required>
+                </div>
+                <div class="input-group" style="flex: 1;">
+                    <label>التصنيف الأساسي</label>
+                    <select id="p-category" style="width: 100%; padding: 10px; border-radius: 8px; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1); color: white;">
+                        <option value="عناية بالبشرة" style="color: black;">عناية بالبشرة</option>
+                        <option value="عناية بالشعر" style="color: black;">عناية بالشعر</option>
+                        <option value="مكياج" style="color: black;">مكياج</option>
+                        <option value="other" style="color: var(--accent-gold);">أخرى (من السيكشن)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div style="display: flex; gap: 15px; margin-bottom: 15px;">
+    <div class="input-group" style="flex: 1;">
+        <label>البراند (Brand)</label>
+        <input type="text" id="p-brand" placeholder="اسم الماركة..." required>
+    </div>
+    <div class="input-group" style="flex: 1;">
+        <label>السيكشن (عربي)</label>
+        <input type="text" id="p-section" placeholder="مثال: عروض الصيف..." required>
+    </div>
+    <div class="input-group" style="flex: 1;">
+        <label>السيكشن (إنجليزي)</label>
+        <input type="text" id="p-section-en" placeholder="مثال: Summer Sales..." required>
+    </div>
+</div>
+            
+            <div style="display: flex; gap: 15px; margin-bottom: 15px;">
+                <div class="input-group" style="flex: 1;">
+                    <label>سعر البيع للعميل (EGP)</label>
+                    <input type="number" id="p-price" required>
+                </div>
+                <div class="input-group" style="flex: 1;">
+                    <label>سعر الشراء / التكلفة (EGP)</label>
+                    <input type="number" id="p-cost" required>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 15px; margin-bottom: 15px; background: rgba(175, 143, 233, 0.1); padding: 15px; border-radius: 8px; border: 1px dashed var(--primary-glow);">
+    <div class="input-group" style="flex: 1; margin-bottom: 0;">
+        <label>السعر القديم (لو فيه خصم بالموقع)</label>
+        <input type="number" id="p-old-price" placeholder="اختياري...">
+    </div>
+    <div class="input-group" style="flex: 1; display: flex; align-items: center; gap: 10px; margin-top: 25px; margin-bottom: 0;">
+        <input type="checkbox" id="p-featured" style="width: 25px; height: 25px; cursor: pointer;">
+        <label style="margin: 0; cursor: pointer; color: var(--accent-gold); font-weight: bold;">عرض المنتج في الصفحة الرئيسية 🌟</label>
+    </div>
+</div>
+
+            <div style="display: flex; gap: 15px; margin-bottom: 15px;">
+                <div class="input-group" style="flex: 1;">
+                    <label>الكمية المتاحة في المخزن</label>
+                    <input type="number" id="p-stock" required>
+                </div>
+                <div class="input-group" style="flex: 1;">
+                    <label>تنبيه النواقص عند:</label>
+                    <input type="number" id="p-min-stock" value="5" required>
+                </div>
+            </div>
+
+            <div class="input-group" style="margin-bottom: 15px;">
+    <label>صورة المنتج</label>
+    
+    <div id="current-image-preview" style="display: none; align-items: center; margin-bottom: 10px; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 8px;">
+        <img id="p-current-img" src="" style="width: 60px; height: 60px; border-radius: 8px; border: 1px solid var(--primary-glow); object-fit: cover; margin-left: 15px;">
+        <span style="color: var(--accent-gold); font-size: 14px; font-weight: bold;">الصورة الحالية للمنتج</span>
+    </div>
+
+    <input type="file" id="p-image-file" accept="image/*" style="padding: 10px; width: 100%;">
+    <small id="image-hint" style="color: var(--text-muted); display: none; margin-top: 5px;">سيب الخانة دي فاضية لو مش عايز تغير الصورة الحالية.</small>
+</div>
+
+            <div class="input-group" style="margin-bottom: 25px;">
+                <label>وصف المنتج (مميزاته وطريقة استخدامه)</label>
+                <textarea id="p-desc" rows="3" placeholder="اكتب وصف جذاب للمنتج هيظهر للعميل..." required style="width: 100%; padding: 10px; border-radius: 8px; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1); color: white; resize: vertical;"></textarea>
+            </div>
+
+            <div style="display: flex; gap: 15px;">
+                <input type="hidden" id="p-id"> <button type="submit" id="submit-btn" class="btn-glow" style="flex: 2; padding: 12px; font-size: 16px;"><i class="fas fa-cloud-upload-alt"></i> <span id="submit-btn-text">إضافة المنتج للمخزن</span></button>
+                <button type="button" class="btn-danger" onclick="closeModal()" style="flex: 1; border-radius: 8px; cursor: pointer; background: transparent; border: 1px solid #d33; color: #d33; transition: 0.3s;" onmouseover="this.style.background='#d33'; this.style.color='#fff';" onmouseout="this.style.background='transparent'; this.style.color='#d33';">إلغاء الأمر</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+    <script src="products.js"></script>
+</body>
+</html>

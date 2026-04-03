@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>إدارة الفريق | Pinky Promise CEO</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-header"><div class="logo">Pinky Promise</div><p>Enterprise System</p></div>
+            <ul class="nav-menu">
+                <li class="nav-item" onclick="window.location.href='dashboard.html'"><i class="fas fa-satellite-dish"></i><span>المركز الرئيسي</span></li>
+                <li class="nav-item" onclick="window.location.href='products.html'"><i class="fas fa-cubes"></i><span>المخازن والمنتجات</span></li>
+                <li class="nav-item" onclick="window.location.href='orders.html'"><i class="fas fa-terminal"></i><span>منصة المبيعات</span></li>
+                <li class="nav-item" onclick="window.location.href='customers.html'"><i class="fas fa-users"></i><span>شبكة العملاء</span></li>
+                <li class="nav-item" onclick="window.location.href='invoices.html'"><i class="fas fa-file-invoice-dollar"></i><span>الحسابات</span></li>
+                <li class="nav-item active" onclick="window.location.href='employees.html'"><i class="fas fa-user-shield"></i><span>إدارة الفريق (HR)</span></li>
+                <li class="nav-item" onclick="window.location.href='pending.html'"><i class="fas fa-truck-loading"></i><span>العمليات المعلقة</span></li>
+                <li class="nav-item" onclick="window.location.href='expenses.html'"><i class="fas fa-file-invoice-dollar"></i><span>المصروفات والمشتريات</span></li>
+                    <li class="nav-item" onclick="switchTab('storefront', this)"><li class="nav-item" onclick="window.location.href='storefront.html'"><i class="fas fa-paint-roller"></i><span>واجهة المتجر (CMS)</span></li>
+            </ul>
+        </aside>
+
+        <div class="main-content">
+            <header class="topbar">
+                <div class="live-indicator"><div class="live-dot"></div> نظام شؤون الموظفين</div>
+                <div class="user-profile" onclick="logout()">
+                    <div class="user-info"><span class="user-name">CEO</span><span class="user-role">Global Admin</span></div>
+                    <img src="https://ui-avatars.com/api/?name=CEO&background=D4AF37&color=000&bold=true">
+                </div>
+            </header>
+
+            <section class="content-section">
+                <div class="header-flex">
+                    <div>
+                        <h1 class="page-title">Team Management</h1>
+                        <p class="page-subtitle">إضافة موظفين جدد وتحديد صلاحيات الوصول</p>
+                    </div>
+                    <button class="btn-glow" onclick="openModal()"><i class="fas fa-user-plus"></i> إضافة عضو جديد للفريق</button>
+                </div>
+
+                <div class="glass-panel">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>الموظف</th>
+                                <th>اسم المستخدم</th>
+                                <th>الدور / الصلاحية</th>
+                                <th>تاريخ التعيين</th>
+                                <th>إجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="employees-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div id="addEmployeeModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()"><i class="fas fa-times"></i></span>
+            <h2 style="margin-bottom: 25px; color: var(--primary-glow);"><i class="fas fa-user-lock"></i> تسجيل موظف جديد</h2>
+            <form id="add-employee-form">
+                <div class="input-group"><label>الاسم بالكامل</label><input type="text" id="emp-fullname" required></div>
+                <div class="input-group"><label>اسم المستخدم (Login Username)</label><input type="text" id="emp-username" required></div>
+                <div class="input-group"><label>كلمة المرور</label><input type="password" id="emp-password" required></div>
+                <div class="input-group">
+                    <label>الصلاحية</label>
+                    <select id="emp-role">
+                        <option value="employee">موظف (صلاحيات محدودة)</option>
+                        <option value="admin">مدير (Full Access)</option>
+                    </select>
+                </div>
+                <button type="submit" id="submit-btn" class="btn-glow" style="width:100%;">تفعيل الحساب فوراً</button>
+            </form>
+        </div>
+    </div>
+    <script src="employees.js"></script>
+</body>
+</html>

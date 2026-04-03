@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>منصة المبيعات | Pinky Promise CEO</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-header"><div class="logo">Pinky Promise</div><p>Enterprise System</p></div>
+            <ul class="nav-menu">
+    <li class="nav-item" onclick="window.location.href='dashboard.html'"><i class="fas fa-satellite-dish"></i><span>المركز الرئيسي</span></li>
+    <li class="nav-item" onclick="window.location.href='products.html'"><i class="fas fa-cubes"></i><span>المخازن والمنتجات</span></li>
+    <li class="nav-item active" onclick="window.location.href='orders.html'"><i class="fas fa-terminal"></i><span>منصة المبيعات</span></li>
+    <li class="nav-item" onclick="window.location.href='customers.html'"><i class="fas fa-users"></i><span>شبكة العملاء (CRM)</span></li>
+    <li class="nav-item" onclick="window.location.href='invoices.html'"><i class="fas fa-file-invoice-dollar"></i><span>الحسابات والفواتير</span></li>
+    <li class="nav-item" onclick="window.location.href='employees.html'"><i class="fas fa-user-shield"></i><span>إدارة الفريق (HR)</span></li>
+    <li class="nav-item" onclick="window.location.href='pending.html'"><i class="fas fa-truck-loading"></i><span>العمليات المعلقة</span></li>
+    <li class="nav-item" onclick="window.location.href='expenses.html'"><i class="fas fa-file-invoice-dollar"></i><span>المصروفات والمشتريات</span></li>
+        <li class="nav-item" onclick="switchTab('storefront', this)"><li class="nav-item" onclick="window.location.href='storefront.html'"><i class="fas fa-paint-roller"></i><span>واجهة المتجر (CMS)</span></li>
+</ul>
+        </aside>
+
+        <div class="main-content">
+            <header class="topbar">
+                <div class="live-indicator"><div class="live-dot"></div> شبكة المبيعات تعمل</div>
+                <div class="user-profile" onclick="logout()">
+                    <div class="user-info"><span class="user-name">CEO</span><span class="user-role">Global Admin</span></div>
+                    <img src="https://ui-avatars.com/api/?name=CEO&background=D4AF37&color=000&bold=true">
+                </div>
+            </header>
+
+            <section class="content-section">
+                <div class="header-flex">
+                    <div>
+                        <h1 class="page-title">Sales Terminal (الكول سنتر)</h1>
+                        <p class="page-subtitle">إنشاء طلبات يدوية ومتابعة أحدث العمليات</p>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                    
+                    <div class="glass-panel">
+                        <h3 class="panel-title"><i class="fas fa-layer-group"></i> 1. بناء هيكل الطلب</h3>
+                        <div class="input-group" style="display: flex; gap: 15px;">
+                            <select id="order-product-select" style="flex: 1;"></select>
+                            <button class="btn-glow" onclick="addProductToManualOrder()"><i class="fas fa-plus"></i></button>
+                        </div>
+                        
+                        <div style="background: rgba(0,0,0,0.2); border-radius: 10px; padding: 15px; min-height: 150px; margin-bottom: 20px;">
+                            <ul id="manual-order-items" style="list-style: none;">
+                                <li style="text-align:center; color:var(--text-muted); margin-top: 50px;">السلة فارغة حالياً</li>
+                            </ul>
+                        </div>
+                        <h2 style="color: var(--accent-gold); text-align: left; font-family: monospace;">Total: <span id="manual-order-total">0</span> EGP</h2>
+                    </div>
+
+                    <div class="glass-panel">
+                        <h3 class="panel-title"><i class="fas fa-address-card"></i> 2. بيانات العميل والتنفيذ</h3>
+                        <form id="manual-order-form">
+                            <div class="input-group">
+                                <label>رقم هاتف العميل (نظام البحث الذكي)</label>
+                                <input type="tel" id="c-phone" placeholder="أدخل الرقم واضغط خارج الخانة للبحث..." required onblur="checkCustomerByPhone()">
+                            </div>
+                            <div class="input-group">
+                                <label>اسم العميل بالكامل</label>
+                                <input type="text" id="c-name" required>
+                            </div>
+                            <div class="input-group">
+                                <label>العنوان التفصيلي للشحن</label>
+                                <textarea id="c-address" required></textarea>
+                            </div>
+                            <button type="submit" class="btn-glow btn-success" id="submit-order-btn" style="width: 100%;"><i class="fas fa-check-circle"></i> تنفيذ العملية (Execute)</button>
+                        </form>
+                    </div>
+
+                </div>
+
+                <div class="glass-panel" style="margin-top: 20px;">
+                    <h3 class="panel-title"><i class="fas fa-stream"></i> أحدث العمليات المسجلة</h3>
+                    <table class="data-table">
+                       <thead><tr><th>كود العملية</th><th>العميل</th><th>القيمة</th><th>الحالة</th><th>مصدر العملية</th><th>الإجراءات</th></tr></thead>
+                    </table>
+                </div>
+
+            </section>
+        </div>
+    </div>
+    <script src="orders.js"></script>
+</body>
+</html>

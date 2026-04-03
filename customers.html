@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>قاعدة العملاء | Pinky Promise CEO</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-header"><div class="logo">Pinky Promise</div><p>Enterprise System</p></div>
+            <ul class="nav-menu">
+    <li class="nav-item" onclick="window.location.href='dashboard.html'"><i class="fas fa-satellite-dish"></i><span>المركز الرئيسي</span></li>
+    <li class="nav-item" onclick="window.location.href='products.html'"><i class="fas fa-cubes"></i><span>المخازن والمنتجات</span></li>
+    <li class="nav-item" onclick="window.location.href='orders.html'"><i class="fas fa-terminal"></i><span>منصة المبيعات</span></li>
+    <li class="nav-item active"="window.location.href='customers.html'"><i class="fas fa-users"></i><span>شبكة العملاء (CRM)</span></li>
+    <li class="nav-item" onclick="window.location.href='invoices.html'"><i class="fas fa-file-invoice-dollar"></i><span>الحسابات والفواتير</span></li>
+    <li class="nav-item" onclick="window.location.href='employees.html'"><i class="fas fa-user-shield"></i><span>إدارة الفريق (HR)</span></li>
+    <li class="nav-item" onclick="window.location.href='pending.html'"><i class="fas fa-truck-loading"></i><span>العمليات المعلقة</span></li>
+    <li class="nav-item" onclick="window.location.href='expenses.html'"><i class="fas fa-file-invoice-dollar"></i><span>المصروفات والمشتريات</span></li>
+        <li class="nav-item" onclick="switchTab('storefront', this)"><li class="nav-item" onclick="window.location.href='storefront.html'"><i class="fas fa-paint-roller"></i><span>واجهة المتجر (CMS)</span></li>
+</ul>
+        </aside>
+
+        <div class="main-content">
+            <header class="topbar">
+                <div class="live-indicator"><div class="live-dot"></div> قاعدة البيانات متصلة</div>
+                <div class="user-profile" onclick="logout()">
+                    <div class="user-info"><span class="user-name">CEO</span><span class="user-role">Global Admin</span></div>
+                    <img src="https://ui-avatars.com/api/?name=CEO&background=D4AF37&color=000&bold=true">
+                </div>
+            </header>
+
+            <section class="content-section">
+                <div class="header-flex">
+                    <div>
+                        <h1 class="page-title">إدارة علاقات العملاء (CRM)</h1>
+                        <p class="page-subtitle">قاعدة بيانات عملاء Pinky Promise المسجلين</p>
+                    </div>
+                </div>
+
+                <div class="glass-panel">
+                    <div class="panel-title"><i class="fas fa-id-card"></i> سجل العملاء</div>
+                    <div style="overflow-x: auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID العميل</th>
+                                    <th>الاسم بالكامل</th>
+                                    <th>رقم الهاتف</th>
+                                    <th>عنوان الشحن المسجل</th>
+                                    <th>تاريخ الانضمام</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customers-table-body">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+    <script src="customers.js"></script>
+</body>
+</html>

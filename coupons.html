@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>إدارة الكوبونات | Pinky Promise CEO</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-header"><div class="logo">Pinky Promise</div><p>Enterprise System</p></div>
+            <ul class="nav-menu">
+                <li class="nav-item" onclick="window.location.href='dashboard.html'"><i class="fas fa-satellite-dish"></i><span>المركز الرئيسي</span></li>
+                <li class="nav-item" onclick="window.location.href='products.html'"><i class="fas fa-cubes"></i><span>المخازن والمنتجات</span></li>
+                <li class="nav-item" onclick="window.location.href='orders.html'"><i class="fas fa-terminal"></i><span>منصة المبيعات</span></li>
+                <li class="nav-item active" onclick="window.location.href='coupons.html'"><i class="fas fa-ticket-alt"></i><span>نظام الكوبونات والخصم</span></li>
+                <li class="nav-item" onclick="window.location.href='storefront.html'"><i class="fas fa-paint-roller"></i><span>واجهة المتجر (CMS)</span></li>
+            </ul>
+        </aside>
+
+        <div class="main-content">
+            <header class="topbar">
+                <div class="live-indicator"><div class="live-dot"></div> نظام الكوبونات متصل</div>
+            </header>
+
+            <section class="content-section">
+                <div class="header-flex">
+                    <div>
+                        <h1 class="page-title">إدارة كوبونات الخصم (Promo Codes)</h1>
+                        <p class="page-subtitle">إنشاء وإيقاف وتتبع أكواد الخصم الخاصة بالعملاء</p>
+                    </div>
+                    <button class="btn-glow" onclick="openCouponModal()"><i class="fas fa-plus"></i> إصدار كوبون جديد</button>
+                </div>
+
+                <div class="glass-panel">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>كود الخصم (Code)</th>
+                                <th>نسبة الخصم (%)</th>
+                                <th>حالة الكوبون</th>
+                                <th>تاريخ الإصدار</th>
+                                <th>إدارة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="coupons-table-body">
+                            </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div id="addCouponModal" class="modal" onclick="if(event.target === this) closeCouponModal()">
+        <div class="modal-content" style="width: 500px;">
+            <span class="close-btn" onclick="closeCouponModal()"><i class="fas fa-times"></i></span>
+            <h2 style="margin-bottom: 25px; color: var(--primary-glow);"><i class="fas fa-ticket-alt"></i> إصدار كوبون خصم</h2>
+            
+            <form id="coupon-form">
+                <div class="input-group" style="margin-bottom: 15px;">
+                    <label>كود الكوبون (إنجليزي - بدون مسافات)</label>
+                    <input type="text" id="c-code" placeholder="مثال: SUMMER20" required style="text-transform: uppercase;">
+                </div>
+                <div class="input-group" style="margin-bottom: 25px;">
+                    <label>نسبة الخصم المئوية (%)</label>
+                    <input type="number" id="c-discount" placeholder="مثال: 15" required min="1" max="100">
+                </div>
+                <button type="submit" class="btn-glow" style="width: 100%; padding: 12px; font-size: 16px;"><i class="fas fa-save"></i> حفظ وتفعيل الكوبون</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="coupons.js"></script>
+</body>
+</html>

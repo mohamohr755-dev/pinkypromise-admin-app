@@ -1,0 +1,23 @@
+{
+  "name": "pinky-promise-admin",
+  "version": "1.0.0",
+  "description": "Pinky Promise Management System",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.pinkypromise.admin",
+    "productName": "Pinky Promise Admin System",
+    "win": {
+      "target": "nsis"
+    }
+  },
+  "author": "CEO",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^29.0.0",
+    "electron-builder": "^24.13.3"
+  }
+}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>تسجيل الدخول | Glowy System</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        :root { --primary-pink: #FADADD; --primary-mauve: #AF8FE9; --dark-mauve: #673147; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        body { height: 100vh; display: flex; justify-content: center; align-items: center; background: linear-gradient(135deg, var(--primary-pink) 0%, #ffffff 100%); }
+        .login-card { background: rgba(255, 255, 255, 0.95); padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); width: 380px; text-align: center; }
+        .logo { color: var(--dark-mauve); font-size: 2.5rem; font-weight: bold; margin-bottom: 30px; }
+        .logo span { color: var(--primary-mauve); }
+        .input-group { margin-bottom: 20px; text-align: right; }
+        .input-group label { display: block; margin-bottom: 8px; color: var(--dark-mauve); font-weight: bold; }
+        .input-group input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; outline: none; }
+        .btn-login { width: 100%; padding: 15px; background: var(--dark-mauve); color: white; border: none; border-radius: 8px; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .btn-login:hover { background: var(--primary-mauve); }
+        .error-msg { color: red; font-size: 0.9rem; margin-top: 15px; display: none; }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <div class="logo">Pinky Promise<span>.</span></div>
+        <form id="login-form">
+            <div class="input-group">
+                <label>اسم المستخدم</label>
+                <input type="text" id="username" required>
+            </div>
+            <div class="input-group">
+                <label>كلمة المرور</label>
+                <input type="password" id="password" required>
+            </div>
+            <button type="submit" class="btn-login">دخول للسيستم</button>
+            <p class="error-msg" id="error-text">❌ بيانات الدخول غير صحيحة!</p>
+        </form>
+    </div>
+    <script src="login.js"></script>
+</body>
+</html>
